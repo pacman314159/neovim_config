@@ -14,7 +14,7 @@ end
 
 function piouploadmonitor()
   utils.cd_pioini()
-  local command = 'pio run --target upload & device monitor' .. utils.extra
+  local command = 'pio run --target upload ; pio device monitor' .. utils.extra
   utils.open_floaterm(command)
 end
 

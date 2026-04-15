@@ -1,7 +1,7 @@
 return {
   --Themes
   -- 'ellisonleao/gruvbox.nvim',
-  -- 'NLKNguyen/papercolor-theme',
+  'NLKNguyen/papercolor-theme',
   { "rose-pine/neovim", as = "rose-pine" },
   -- 'projekt0n/github-nvim-theme',
   -- 'sainnhe/sonokai',

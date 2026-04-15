@@ -6,25 +6,24 @@ return {
     local visibility = require("iron.visibility")
     local view = require("iron.view")
     local common = require("iron.fts.common")
+    local python_format = require("iron.fts.common").bracketed_paste_python
 
     iron.setup {
       config = {
         values = {
           close_window_on_exit = true,
         },
-        -- Whether a repl should be discarded or not
         scratch_repl = true,
-        -- Your repl definitions come here
         repl_definition = {
           sh = {
-            -- Can be a table or a function that
-            -- returns a table (see below)
             command = {"zsh"}
           },
           python = {
-            -- command = { "python" },
-            command = { "ipython", "--no-autoindent" },
-            format = common.bracketed_paste_python,
+            command = {
+              "ipython",
+              "--no-autoindent",
+            },
+            format = require("iron.fts.common").bracketed_paste_python,
             block_dividers = { "# %%", "#%%" },
             env = {PYTHON_BASIC_REPL = "1"} --this is needed for python3.13 and up.
           }
@@ -40,8 +39,8 @@ return {
         -- Send selections to the DAP repl if an nvim-dap session is running.
         dap_integration = true,
 
-        -- repl_open_cmd = view.bottom(40),
-        repl_open_cmd = view.split.vertical.rightbelow("%30")
+        -- repl_open_cmd = view.split.rightbelow("%25"),
+        -- repl_open_cmd = view.split.vertical.rightbelow("%30")
 
         -- repl_open_cmd can also be an array-style table so that multiple 
         -- repl_open_commands can be given.
@@ -52,18 +51,19 @@ return {
         -- toggle_repl_with_cmd_1, ..., toggle_repl_with_cmd_k
         -- For example,
         -- 
-        -- repl_open_cmd = {
-        --   view.split.vertical.rightbelow("%40"), -- cmd_1: open a repl to the right
-        --   view.split.rightbelow("%25")  -- cmd_2: open a repl below
-        -- }
+        repl_open_cmd = {
+          view.split.vertical.rightbelow("%30"), -- cmd_1: open a repl to the right
+          view.split.rightbelow("%25")  -- cmd_2: open a repl below
+        }
       },
+
       keymaps = {
         toggle_repl = "<leader>rr", -- toggles the repl open and closed.
-        -- toggle_repl_with_cmd_1 = "<leader>rv",
-        -- toggle_repl_with_cmd_2 = "<leader>rh",
+        toggle_repl_with_cmd_1 = "<leader>rv",
+        toggle_repl_with_cmd_2 = "<leader>rh",
         restart_repl = "<leader>rR", -- calls `IronRestart` to restart the repl
         -- send_motion = "<leader>sc",
-        -- visual_send = "<leader>sc",
+        visual_send = "<leader>sc",
         send_file = "<leader>sf",
         send_line = "<leader>sl",
         send_paragraph = "<leader>sp",
@@ -86,9 +86,5 @@ return {
       },
       ignore_blank_lines = true, -- ignore blank lines when sending visual select lines
     }
-
-    -- iron also has a list of commands, see :h iron-commands for all available commands
-    vim.keymap.set('n', '<leader>rf', '<cmd>IronFocus<cr>')
-    vim.keymap.set('n', '<leader>rh', '<cmd>IronHide<cr>')
   end
 }

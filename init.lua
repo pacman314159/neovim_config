@@ -4,7 +4,6 @@ local global = vim.g
 local o = vim.o
 local opt = vim.opt
 
-global.python3_host_prog = "C:/Users/Admin/.virtualenvs/neovim/Scripts/python.exe"
 global.mapleader = ' '
 global.maplocalleader = " "
 
@@ -37,8 +36,8 @@ vim.cmd[[set background=dark]] vim.g.theme = 'dark'
 
 -- vim.cmd[[colorscheme vscode]]
 -- vim.cmd([[colorscheme catppuccin-latte]])
-vim.cmd([[colorscheme catppuccin]])
--- vim.cmd([[colorscheme doom-dracula]])
+-- vim.cmd([[colorscheme catppuccin]])
+vim.cmd([[colorscheme doom-dracula]])
 -- vim.cmd([[colorscheme catppuccin-macchiato]])
 -- vim.cmd[[colorscheme github_dark]]
 -- vim.cmd[[colorscheme github_light]]
@@ -50,6 +49,7 @@ vim.cmd([[colorscheme catppuccin]])
 -- vim.cmd[[colorscheme doom-moonlight]]
 -- vim.cmd[[colorscheme doom-gruvbox]]
 -- vim.cmd[[colorscheme doom-molokai]]
+-- vim.cmd[[colorscheme doom-monokai-classic]]
 -- vim.cmd[[colorscheme doom-horizon]]
 -- vim.cmd[[colorscheme doom-dark+]]
 -- vim.cmd[[colorscheme doom-challenger-deep]]

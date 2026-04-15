@@ -60,7 +60,7 @@ local function pick_framework(board_details)
             .. ' --project-option "framework='
             .. selected_framework
             .. '"'
-            .. (config.lsp == 'clangd' and ' && pio run -t compiledb ' or '')
+            .. (config.lsp == 'clangd' and ' ; pio run -t compiledb ' or '')
             .. utils.extra
           utils.open_floaterm(command)
         end)

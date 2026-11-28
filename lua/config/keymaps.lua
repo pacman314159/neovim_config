@@ -24,10 +24,14 @@ map("n", "<C-Left>", "<cmd>vertical resize -2<cr>", { desc = "Decrease window wi
 map("n", "<C-Right>", "<cmd>vertical resize +2<cr>", { desc = "Increase window width" })
 
 -- Scrolling and centering ---------------------------------------------------
--- q/zz: q is left at its default (macro recording, q:, q/) on purpose.
+-- Personal schema: J/K scroll by 13 lines, q re-centres. This shadows Vim's
+-- J (join lines), K (help popup), q (macro recording) and the t motion --
+-- intentional, restored on request.
+map({ "n", "v" }, "J", "13j", { desc = "Scroll down 13 lines", remap = true })
+map({ "n", "v" }, "K", "13k", { desc = "Scroll up 13 lines", remap = true })
+map({ "n", "v" }, "q", "zz", { desc = "Re-centre", remap = true })
 map({ "n", "v" }, "<A-k>", "<C-u>zz", { desc = "Scroll up, cursor centred" })
 map({ "n", "v" }, "<A-j>", "<C-d>zz", { desc = "Scroll down, cursor centred" })
-map({ "n", "v" }, "<leader>z", "zz", { desc = "Centre the cursor line" })
 
 -- Moving lines --------------------------------------------------------------
 map("n", "<C-A-j>", "<cmd>m .+1<cr>==", { desc = "Move line down" })
@@ -42,8 +46,9 @@ map("n", "<leader>/", "gcc", { desc = "Toggle comment", remap = true })
 map("v", "<leader>/", "gc", { desc = "Toggle comment", remap = true })
 
 -- Folds ---------------------------------------------------------------------
--- t stays the "till" motion; za/zo/zc are the native fold keys.
-map("n", "<leader>ft", "za", { desc = "Toggle fold", remap = true })
+-- t toggles a fold, as before. This shadows the t motion (dt, ct), which is
+-- intentional.
+map("n", "t", "za", { desc = "Toggle fold", remap = true })
 
 -- Directories ---------------------------------------------------------------
 map("n", "<leader>ccd", function()

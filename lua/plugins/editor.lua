@@ -78,13 +78,16 @@ return {
 
   -- Jump around the screen ------------------------------------------------
   {
-    "ggandor/leap.nvim",
+    -- Upstream moved off GitHub (the old repo was emptied); keep the Codeberg
+    -- URL so updates keep working. Its v2 API dropped create_default_mappings:
+    -- the <Plug> mappings are defined by the plugin, so bind them directly.
+    "https://codeberg.org/andyg/leap.nvim",
     event = "VeryLazy",
     config = function()
-      require("leap").create_default_mappings()
+      local map = vim.keymap.set
+      map({ "n", "x", "o" }, "s", "<Plug>(leap)", { desc = "Leap" })
+      map({ "n", "x", "o" }, "S", "<Plug>(leap-from-window)", { desc = "Leap from window" })
 
-      vim.keymap.set("n", "s", "<Plug>(leap)", { desc = "Leap" })
-      vim.keymap.set("n", "S", "<Plug>(leap-from-window)", { desc = "Leap from other window" })
       vim.api.nvim_set_hl(0, "LeapBackdrop", { fg = "#606060" })
       vim.api.nvim_set_hl(0, "LeapLabel", { fg = "#ff7f00" })
     end,

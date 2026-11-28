@@ -1,56 +1,39 @@
+-- PlatformIO helpers.
+-- Submodules are required inside the functions: the whole tree (and the
+-- telescope previewers that pioinit needs) used to load at startup, which cost
+-- about 200 ms for commands most sessions never use.
 local M = {}
 
-M.piocmd = require("project_setup.platformio.piocmd")
-M.piodb = require("project_setup.platformio.piodb")
-M.piodebug = require("project_setup.platformio.piodebug")
-M.pioinit = require("project_setup.platformio.pioinit")
-M.piolib = require("project_setup.platformio.piolib")
-M.piomon = require("project_setup.platformio.piomon")
-M.piorun = require("project_setup.platformio.piorun")
+local function mod(name)
+  return require("project_setup.platformio." .. name)
+end
 
-vim.api.nvim_create_user_command('Pioinit', function()
-  vim.g.project_type = "Platform IO"
-  M.pioinit()
-end, {})
---
-vim.api.nvim_create_user_command('Piodb', function()
-  M.piodb()
-end, {})
+function M.pioinit()
+  return mod("pioinit")()
+end
 
-vim.api.nvim_create_user_command('Piorun', function(opts)
-  M.piorun({opts.args})
-end, {
-  nargs = '?',
-  complete = function(_, _, _)
-    return { 'upload', 'uploadfs', 'build', 'clean' } -- Autocompletion options
-  end,
-})
+function M.piodb()
+  return mod("piodb")()
+end
 
-vim.api.nvim_create_user_command('Piomon', function(opts)
-  M.piomon({opts.args})
-end, {
-  nargs = '?',
-  complete = function(_, _, _)
-    return { '4800', '9600', '19200', '57600', '115200' }
-  end,
-})
+function M.piorun(args)
+  return mod("piorun")(args)
+end
 
-vim.api.nvim_create_user_command('Piolib', function(opts)
-  local args = vim.split(opts.args, ' ')
-  M.piolib(args)
-end, {
-  nargs = '+',
-})
+function M.piomon(args)
+  return mod("piomon")(args)
+end
 
-vim.api.nvim_create_user_command('Piocmd', function(opts)
-  local cmd_table = vim.split(opts.args, ' ')
-  M.piocmd(cmd_table)
-end, {
-  nargs = '*',
-})
+function M.piolib(args)
+  return mod("piolib")(args)
+end
 
-vim.api.nvim_create_user_command('Piodebug', function()
-  M.piodebug()
-end, {})
+function M.piocmd(args)
+  return mod("piocmd")(args)
+end
+
+function M.piodebug()
+  return mod("piodebug")()
+end
 
 return M

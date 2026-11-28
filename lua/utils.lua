@@ -1,8 +1,14 @@
-vim.api.nvim_create_user_command("Google", function()
-  local prompt = vim.fn.input "Google Prompt: "
-  if prompt == nil or prompt == '' then return end
-  local encoded_query = prompt:gsub(" ", "+") -- Replace spacebar to "+"
-  local url = "https://www.google.com/search?q=" .. encoded_query
-  local open_cmd = "!start"
-  vim.cmd(open_cmd .. " " .. url)
-end, {})
+local M = {}
+
+-- Open a web search in the default browser.
+-- vim.ui.open hands the URL to the OS, so spaces, &, # and ? survive intact
+-- (the old "!start" version truncated the query and flashed a console).
+function M.google()
+  local prompt = vim.fn.input("Google: ")
+  if prompt == "" then
+    return
+  end
+  vim.ui.open("https://www.google.com/search?q=" .. vim.uri_encode(prompt))
+end
+
+return M

@@ -8,6 +8,28 @@ config is cloned onto the Pi. Read section 3 before running anything.
 
 ---
 
+## 0. Already verified on this Pi (2026-11-28)
+
+Not theory — this was checked over SSH on `pcm-rpi` (100.100.51.30):
+
+| check | result |
+|---|---|
+| OS | Debian/Raspberry Pi OS, kernel 6.18.50+rpt-rpi-v8, `aarch64` |
+| Neovim | **v0.12.6** (config was built on 0.11.4 — it loads clean on 0.12.6) |
+| tree-sitter CLI | **0.25.10** — correct version for the pinned nvim-treesitter |
+| node | v20.19.2 |
+| toolchain | `git`, `npm`, `gcc`, `python3`, `ipython`, `latexmk`, `pdflatex`, `zathura` all present |
+| repo | already at `~/.config/nvim`, clean, pulled to `5d8dec5`, 31 lazy plugins installed |
+| headless `nvim -c 'qa!'` | no errors |
+| `require("leap")` | ok; `s` → `<Plug>(leap)` |
+| `<leader>r` | bound to `config/keymaps.lua:88` (project router) |
+
+So do **not** reinstall anything blindly. Remaining real work is section 3
+(Windows paths) plus whatever `:checkhealth` finds. `/bin/bash` on this box is
+fine; the `\r` noise in that SSH check came from the Windows side, not the Pi.
+
+---
+
 ## 1. Prerequisites (not optional)
 
 | thing | why |

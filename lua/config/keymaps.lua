@@ -84,10 +84,17 @@ map("t", "<Esc>", "<C-\\><C-n>", { desc = "Leave terminal mode" })
 map("i", "<A-BS>", "<C-w>", { desc = "Delete word backwards" })
 
 -- Projects ------------------------------------------------------------------
--- F5..F8 avoid every leader-prefix collision, so nothing waits for a timeout.
 local project = function(name)
   return function() require("project_setup")[name]() end
 end
+
+-- <leader>r / b / m are the three actions you reach for most; they route by
+-- project type (a .tex buffer counts as LaTeX on its own).
+map("n", "<leader>r", project("compile"), { desc = "Compile project" })
+map("n", "<leader>b", project("build"), { desc = "Build project" })
+map("n", "<leader>m", project("open"), { desc = "Open result (PDF / serial monitor)" })
+
+-- F5..F8 cover every action without a leader-prefix collision.
 map("n", "<F5>", project("build"), { desc = "Build project" })
 map("n", "<F6>", project("upload"), { desc = "Upload project" })
 map("n", "<F7>", project("monitor"), { desc = "Monitor device output" })

@@ -1,9 +1,9 @@
 -- Project-aware build/run helpers.
--- This module is required on demand (see config/commands.lua and the F5..F8
--- keymaps); nothing here runs at startup.
+-- Required on demand (config/commands.lua and the keymaps); nothing here runs
+-- at startup.
 local M = {}
 
-M.types = { "Platform IO", "Python", "C", "C++" }
+M.types = { "Platform IO", "LaTeX", "Python", "C", "C++" }
 
 local function pio()
   return require("project_setup.platformio")
@@ -13,7 +13,18 @@ local function conventional()
   return require("project_setup.conventional")
 end
 
+local function latex()
+  return require("project_setup.latex")
+end
+
+-- A .tex buffer is LaTeX regardless of what was picked globally; otherwise the
+-- project type picked with :SelectProjectType decides.
 local function active_type()
+  local ft = vim.bo.filetype
+  if ft == "tex" or ft == "plaintex" then
+    return "LaTeX"
+  end
+
   local t = vim.g.project_type
   if not t then
     vim.notify("No project type selected: run :SelectProjectType", vim.log.levels.WARN)
@@ -30,14 +41,41 @@ function M.select_type()
   end)
 end
 
-function M.build()
+-- <leader>r: one pass / quick compile.
+function M.compile()
   local t = active_type()
-  if t == "Platform IO" then
+  if t == "LaTeX" then
+    latex().compile()
+  elseif t == "Platform IO" then
     pio().piorun({ "build" })
   elseif t == "C++" then
     conventional().compile_cpp()
   elseif t == "C" then
     conventional().compile_c()
+  end
+end
+
+-- <leader>b (also <leader>R and F5): full build.
+function M.build()
+  local t = active_type()
+  if t == "LaTeX" then
+    latex().build()
+  elseif t == "Platform IO" then
+    pio().piorun({ "build" })
+  elseif t == "C++" then
+    conventional().compile_cpp()
+  elseif t == "C" then
+    conventional().compile_c()
+  end
+end
+
+-- <leader>m: show the result (PDF for LaTeX, serial output for embedded).
+function M.open()
+  local t = active_type()
+  if t == "LaTeX" then
+    latex().open()
+  elseif t == "Platform IO" then
+    pio().piomon({ "" })
   end
 end
 

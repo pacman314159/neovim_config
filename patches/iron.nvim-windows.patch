@@ -1,0 +1,47 @@
+diff --git a/lua/iron/core.lua b/lua/iron/core.lua
+index 314624d..25f20a3 100644
+--- a/lua/iron/core.lua
++++ b/lua/iron/core.lua
+@@ -286,12 +286,13 @@ core.send = function(ft, data)
+     -- to the repl but the code not running) if many lines are sent to the ipython
+     -- repl (many as in more than 150 milliseconds worth). It appear that windows
+     -- and powershell works fine though.
+-    vim.defer_fn(function()
+-      send(nil, string.char(13))
+-      if type(data) ~= "string" then
+-        send(nil, string.char(13))
+-      end
+-    end, 150)
++
++    -- vim.defer_fn(function()
++    --   send(nil, string.char(13))
++    --   if type(data) ~= "string" then
++    --     send(nil, string.char(13))
++    --   end
++    -- end, 150)
+   end
+ end
+ 
+diff --git a/lua/iron/lowlevel.lua b/lua/iron/lowlevel.lua
+index 1588196..b412733 100644
+--- a/lua/iron/lowlevel.lua
++++ b/lua/iron/lowlevel.lua
+@@ -178,13 +178,14 @@ ll.send_to_repl = function(meta, data)
+   dt = format(meta.repldef, dt)
+ 
+   local window = vim.fn.bufwinid(meta.bufnr)
+-  if window ~= -1 then
+-    vim.api.nvim_win_set_cursor(window, {vim.api.nvim_buf_line_count(meta.bufnr), 0})
+-  end
++  -- if window ~= -1 then
++  --   vim.api.nvim_win_set_cursor(window, {vim.api.nvim_buf_line_count(meta.bufnr), 0})
++  -- end
+ 
+   --TODO check vim.api.nvim_chan_send
+   --TODO tool to get the progress of the chan send function
+-  vim.fn.chansend(meta.job, dt)
++  -- vim.fn.chansend(meta.job, dt)
++  vim.fn.chansend(meta.job, table.concat(dt, "\n"))
+ 
+   if window ~= -1 then
+     vim.api.nvim_win_set_cursor(window, {vim.api.nvim_buf_line_count(meta.bufnr), 0})

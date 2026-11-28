@@ -10,8 +10,10 @@ map("n", "<leader>tn", function()
   cmd("tab sbuffer " .. vim.api.nvim_get_current_buf())
 end, { desc = "Open current buffer in a new tab" })
 
-map("n", "<leader>]", cmd.tabnext, { desc = "Next tab" })
-map("n", "<leader>[", cmd.tabprevious, { desc = "Previous tab" })
+-- Tabs. <C-]> and <C-[> are used as tab keys, as before; this shadows the
+-- tag-jump mapping for <C-]>.
+map("n", "<C-]>", ":tabnext<CR>", { desc = "Next tab", remap = true, silent = true })
+map("n", "<C-[>", ":tabprevious<CR>", { desc = "Previous tab", remap = true, silent = true })
 
 map("n", "<C-h>", "<C-w>h", { desc = "Go to left window" })
 map("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })

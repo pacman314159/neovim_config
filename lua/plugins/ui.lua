@@ -237,9 +237,8 @@ return {
     },
     keys = {
       { "<C-\\>", "<cmd>FloatermToggle<CR>", desc = "Toggle floating terminal" },
-      { "<leader>Tn", "<cmd>FloatermNew<CR>", desc = "New floating terminal" },
-      { "<leader>Tt", "<cmd>FloatermToggle<CR>", desc = "Toggle floating terminal" },
-      { "<leader>Tk", "<cmd>FloatermKill!<CR>", desc = "Close floating terminals" },
+      { "<leader>ftn", "<cmd>FloatermNew<CR>", desc = "New floating terminal" },
+      { "<leader>ftc", "<cmd>FloatermKill!<CR>", desc = "Close floating terminals" },
     },
     config = function()
       vim.g.floaterm_titleposition = "center"

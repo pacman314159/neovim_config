@@ -4,7 +4,7 @@ return {
   'NLKNguyen/papercolor-theme',
   { "rose-pine/neovim", as = "rose-pine" },
   -- 'projekt0n/github-nvim-theme',
-  -- 'sainnhe/sonokai',
+  { 'sainnhe/sonokai', priority = 1000 },
   'GustavoPrietoP/doom-themes.nvim',
   -- 'Mofiqul/vscode.nvim',
   'catppuccin/nvim',

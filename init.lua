@@ -31,30 +31,6 @@ opt.timeoutlen = 600
 -- opt.shell = 'D:/Software/WezTerm/wezterm-gui.exe'
 
 
--- vim.cmd[[set background=light]] vim.g.theme = 'light'
-vim.cmd[[set background=dark]] vim.g.theme = 'dark'
-
--- vim.cmd[[colorscheme vscode]]
--- vim.cmd([[colorscheme catppuccin-latte]])
--- vim.cmd([[colorscheme catppuccin]])
--- vim.cmd([[colorscheme doom-dracula]])
--- vim.cmd([[colorscheme catppuccin-macchiato]])
--- vim.cmd[[colorscheme github_dark]]
--- vim.cmd[[colorscheme github_light]]
--- vim.cmd[[colorscheme tokyonight]]
--- vim.cmd[[colorscheme tokyonight-day]]
--- vim.cmd[[colorscheme PaperColor]]
--- vim.cmd[[colorscheme rose-pine-moon]]
--- vim.cmd[[colorscheme rose-pine]]
--- vim.cmd[[colorscheme doom-moonlight]]
--- vim.cmd[[colorscheme doom-gruvbox]]
--- vim.cmd[[colorscheme doom-molokai]]
--- vim.cmd[[colorscheme doom-monokai-classic]]
--- vim.cmd[[colorscheme doom-horizon]]
--- vim.cmd[[colorscheme doom-dark+]]
--- vim.cmd[[colorscheme doom-challenger-deep]]
--- vim.cmd[[colorscheme doom-oceanic-next]]
-vim.cmd[[colorscheme sonokai]]
 
 -- vim.api.nvim_set_hl(0, 'LineNr', { fg = '#888888', ctermfg = 'darkgrey', ctermbg = 'lightgrey' })
 
@@ -63,3 +39,11 @@ require("autocmds")
 require("utils")
 require('lazy_load')
 require("project_setup")
+
+-- The colorscheme must be applied after lazy.nvim has put the theme plugin on
+-- the runtime path, so it lives at the end instead of next to the options.
+vim.g.theme = 'dark'
+vim.cmd[[set background=dark]]
+if not pcall(vim.cmd.colorscheme, 'sonokai') then
+  vim.cmd.colorscheme('default')
+end

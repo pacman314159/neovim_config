@@ -32,16 +32,39 @@ return {
       reload_on_bufenter = false,
       respect_buf_cwd = false,
       select_prompts = false,
+      -- sort = {
+      --   sorter = "name",
+      --   folders_first = true,
+      --   files_first = false,
+      -- },
       sort = {
-        sorter = "name",
-        folders_first = true,
-        files_first = false,
+        sorter = function(nodes)
+          table.sort(nodes, function(a, b)
+            -- 1. Keep directories separated at the top (optional)
+            if a.type ~= b.type then
+              if a.type == "directory" then return true end
+              if b.type == "directory" then return false end
+            end
+
+            -- 2. Extract file extensions (or fall back to empty string if none exist)
+            local ext_a = a.name:match("^.+(%..+)$") or ""
+            local ext_b = b.name:match("^.+(%..+)$") or ""
+
+            -- 3. If file extensions differ, sort alphabetically by extension
+            if ext_a ~= ext_b then
+              return ext_a < ext_b
+            end
+
+            -- 4. Tie-breaker: If extensions match, sort alphabetically by filename
+            return a.name < b.name
+          end)
+        end,
       },
       view = {
         centralize_selection = false,
         cursorline = true,
         debounce_delay = 15,
-        side = "left",
+        side = "right",
         preserve_window_proportions = false,
         number = false,
         relativenumber = false,

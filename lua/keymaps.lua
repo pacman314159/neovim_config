@@ -26,7 +26,7 @@ vim.keymap.set({"n", "v"}, "<A-j>", "<C-d>zz", { desc = "Scroll with cursor midd
 -- vim.keymap.set({"n", "v"}, "D", "zz<C-d>", {})
 
 -- Re-center
-vim.keymap.set("n", "q", "zz", { desc = "Re-center", remap = true })
+vim.keymap.set({"n", "v"}, "q", "zz", { desc = "Re-center", remap = true })
 
 -- Commenting codes
 vim.keymap.set({"n"}, "<leader>/", "gcc", {remap = true})
@@ -38,8 +38,8 @@ vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Go to Lower Window", remap = tr
 vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Go to Upper Window", remap = true })
 vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Go to Right Window", remap = true })
 
-vim.keymap.set("n", "<C-e>", "<C-e>zz", {desc = "Curl window down", remap = true})
-vim.keymap.set("n", "<C-y>", "<C-y>zz", {desc = "Curl window up", remap = true})
+-- vim.keymap.set("n", "<C-e>", "<C-e>zz", {desc = "Curl window down", remap = true})
+-- vim.keymap.set("n", "<C-y>", "<C-y>zz", {desc = "Curl window up", remap = true})
 
 -- Move Lines
 vim.keymap.set("n", "<C-A-j>", "<cmd>m .+1<cr>==", { desc = "Move Line Down" })
@@ -58,10 +58,10 @@ vim.keymap.set("n", "<C-Right>", "<cmd>vertical resize +2<cr>", { desc = "Increa
 -- Move between tabs, move tabs positions
 -- vim.keymap.set("n", "<Tab>", ":tabnext<CR>", {desc = "Next Tab", remap = true, silent = true})
 -- vim.keymap.set("n", "<S-Tab>", ":tabprevious<CR>", {desc = "Next Tab", remap = true, silent = true})
-vim.keymap.set("n", "<A-l>", ":tabnext<CR>", {desc = "Next Tab", remap = true, silent = true})
-vim.keymap.set("n", "<A-h>", ":tabprevious<CR>", {desc = "Next Tab", remap = true, silent = true})
-vim.keymap.set("n", "<A-L>", ":tabmove +1<CR>", {desc = "Next Tab", remap = true, silent = true})
-vim.keymap.set("n", "<A-H>", ":tabmove -1<CR>", {desc = "Next Tab", remap = true, silent = true})
+vim.keymap.set("n", "<C-]>", ":tabnext<CR>", {desc = "Next Tab", remap = true, silent = true})
+vim.keymap.set("n", "<C-[>", ":tabprevious<CR>", {desc = "Next Tab", remap = true, silent = true})
+-- vim.keymap.set("n", "<A-U>", ":tabmove +1<CR>", {desc = "Next Tab", remap = true, silent = true})
+-- vim.keymap.set("n", "<A-P>", ":tabmove -1<CR>", {desc = "Next Tab", remap = true, silent = true})
 
 -- Folds
 vim.keymap.set("n", "t", "za", {desc = "toggle fold", remap = true})

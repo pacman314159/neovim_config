@@ -3,6 +3,11 @@
   "snippets.userSnippetsDirectory": "~\\AppData\\Local\\nvim\\snippets",
   "snippets.ultisnips.pythonPrompt": false,
   "inlayHint.enable": false,
+  "clangd.arguments": [
+    "--compile-commands-dir=.",
+    "--background-index",
+    "--query-driver=C:\\Users\\Admin\\.platformio\\packages\\toolchain-xtensa-esp32s3\\bin\\*"
+  ],
   "languageserver":{
     "arduino":{ 
       "command":"C:/Users/Admin/go/bin/arduino-language-server.exe",
@@ -12,7 +17,7 @@
         "-cli", "D:/Software/arduino-cli_0.35.3_Windows_64bit/arduino-cli.exe",
         "-clangd", "D:/Software/clangd_18.1.3/bin/clangd.exe",
         "-cli-config", "C:/Users/Admin/AppData/Local/Arduino15/arduino-cli.yaml",
-        "-fqbn", "arduino:avr:nano:cpu=atmega328old"
+        "-fqbn", "esp32:esp32:esp32s3"
       ],
       "disabledFeatures":["semanticTokens"]
     }

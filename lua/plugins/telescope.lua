@@ -36,7 +36,6 @@ return {
     end, {desc = 'Open [V]im [C]onfig'})
     -- Change colorschem
     vim.keymap.set("n", "<leader>cs", ":Telescope colorscheme<CR>", {desc = "[C]olor[S]cheme", silent = true})
-    --
     -- require('telescope').setup({
     --     defaults = {
     --       layout_strategy = 'vertical',

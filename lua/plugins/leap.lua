@@ -10,20 +10,10 @@ return {
     -- vim.api.nvim_set_hl(0, 'LeapBackdrop', { link = 'Comment' })
     vim.api.nvim_set_hl(0, 'LeapLabel', { fg = '#ff7f00' })
 
-    -- -- Hide the (real) cursor when leaping, and restore it afterwards.
-    -- vim.api.nvim_create_autocmd('User', { pattern = 'LeapEnter',
-    --     callback = function()
-      --       vim.cmd.hi('Cursor', 'blend=100')
-      --       vim.opt.guicursor:append { 'a:Cursor/lCursor' }
-      --     end,
-      --   }
-      -- )
-      -- vim.api.nvim_create_autocmd('User', { pattern = 'LeapLeave',
-      --     callback = function()
-        --       vim.cmd.hi('Cursor', 'blend=0')
-        --       vim.opt.guicursor:remove { 'a:Cursor/lCursor' }
-        --     end,
-        --   }
-        -- )
-      end
-    }
+    -- Exclude uppercase letters from label targets
+    -- local lowercase_labels = "fjdksaghaurieowqpitybvmcxzn789456123"
+    -- require('leap').opts.labels = lowercase_labels
+    -- require('leap').opts.safe_labels = lowercase_labels
+
+  end
+}

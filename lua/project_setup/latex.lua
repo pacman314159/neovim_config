@@ -23,7 +23,25 @@ local function read_file(path)
   return body
 end
 
--- Walk up from the current file until a build.ps1 or a main.tex appears.
+-- A directory qualifies as a LaTeX project root when it holds the build script
+-- or a .tex file that declares a document class.
+local function is_project_root(dir)
+  if vim.fn.filereadable(dir .. "/build.ps1") == 1 then
+    return true
+  end
+  if vim.fn.filereadable(dir .. "/main.tex") == 1 then
+    return true
+  end
+  for _, file in ipairs(vim.fn.glob(dir .. "/*.tex", false, true)) do
+    local body = read_file(file)
+    if body and body:find("\\documentclass", 1, true) then
+      return true
+    end
+  end
+  return false
+end
+
+-- Walk up from the current file until a project root appears.
 local function project_root()
   local dir = vim.fn.expand("%:p:h")
   if dir == "" then
@@ -31,7 +49,7 @@ local function project_root()
   end
 
   while dir ~= "" do
-    if read_file(dir .. "/build.ps1") or vim.fn.filereadable(dir .. "/main.tex") == 1 then
+    if is_project_root(dir) then
       return dir
     end
     local parent = vim.fn.fnamemodify(dir, ":h")
